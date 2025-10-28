@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz do Neymar</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: url('neym.jpg') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+
+    #quiz, #resultado {
+      max-width: 700px;
+      margin: 50px auto;
+      padding: 20px;
+      border-radius: 12px;
+      background: #ffffff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    .pergunta-imagem {
+      width: 250px;
+      margin-bottom: 15px;
+      border-radius: 10px;
+    }
+
+    .opcao {
+      display: block;
+      margin: 8px auto;
+      padding: 12px;
+      width: 80%;
+      border: none;
+      border-radius: 8px;
+      background: #007BFF;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .opcao:hover {
+      background: #0056b3;
+    }
+
+    .correto {
+      background: #28a745 !important;
+    }
+
+    .errado {
+      background: #dc3545 !important;
+    }
+
+    .btn {
+      display: inline-block;
+      margin: 10px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn-principal {
+      background: red;
+      color: white;
+    }
+
+    .btn-principal:hover {
+      background: darkred;
+    }
+
+    .btn-secundario {
+      background: #28a745;
+      color: white;
+    }
+
+    .btn-secundario:hover {
+      background: #1e7e34;
+    }
+
+    #progresso {
+      margin: 15px 0;
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="quiz">
+    <h2 id="pergunta"></h2>
+    <img id="imagem" class="pergunta-imagem" src="" alt="Imagem da Pergunta">
+    <div id="opcoes"></div>
+    <p id="progresso"></p>
+  </div>
+
+  <div id="resultado" style="display: none;"></div>
+
+  <script>
+    const perguntas = [
+      { pergunta: "Em que ano Neymar nasceu?", imagem: "neymar1.jpg", opcoes: ["1990", "1991", "1992", "1993"], resposta: "1992" },
+      { pergunta: "Qual foi o primeiro time profissional do Neymar?", imagem: "Neymarsantos.jpg", opcoes: ["Barcelona", "PSG", "Santos", "Real Madrid"], resposta: "Santos" },
+      { pergunta: "Em que ano Neymar foi para o Barcelona?", imagem: "Neymarbarcelona.jpg", opcoes: ["2011", "2012", "2013", "2014"], resposta: "2013" },
+      { pergunta: "Qual camisa Neymar veste atualmente (2025)?", imagem: "Neymaratualmente.jpg", opcoes: ["PSG", "Barcelona", "Al Hilal", "Santos"], resposta: "Santos" },
+      { pergunta: "Quantos gols Neymar fez na Copa do Mundo de 2014?", imagem: "Neymarcopa2014.jpg", opcoes: ["2", "4", "6", "5"], resposta: "4" },
+      { pergunta: "Em que cidade Neymar nasceu?", imagem: "mogi.jpg", opcoes: ["São Vicente", "Mogi das Cruzes", "Santos", "Guarujá"], resposta: "Mogi das Cruzes" },
+      { pergunta: "Neymar conquistou a Champions League em que ano?", imagem: "neymarchampions.jpg", opcoes: ["2014", "2015", "2016", "2017"], resposta: "2015" },
+      { pergunta: "Qual é o número da camisa do Neymar na Seleção Brasileira?", imagem: "neymarbrasil.jpg", opcoes: ["7", "9", "10", "11"], resposta: "10" },
+      { pergunta: "Neymar ganhou o ouro olímpico em qual Olimpíada?", imagem: "neymarolimpiadas.jpg", opcoes: ["Londres 2012", "Rio 2016", "Tóquio 2020", "Pequim 2008"], resposta: "Rio 2016" },
+      { pergunta: "Qual destes é um dos melhores amigos de Neymar?", imagem: "Neymaramigos.jpg", opcoes: ["Messi", "Cristiano Ronaldo", "Vini Jr", "Lucas Lima"], resposta: "Messi" }
+    ];
+
+    let indice = 0;
+    let pontuacao = 0;
+
+    function carregarPergunta() {
+      const q = perguntas[indice];
+      document.getElementById("pergunta").innerText = q.pergunta;
+      document.getElementById("imagem").src = q.imagem;
+      document.getElementById("progresso").innerText = `Pergunta ${indice + 1} de ${perguntas.length}`;
+
+      const opcoesDiv = document.getElementById("opcoes");
+      opcoesDiv.innerHTML = "";
+
+      q.opcoes.forEach(opcao => {
+        const btn = document.createElement("button");
+        btn.innerText = opcao;
+        btn.className = "opcao";
+        btn.onclick = () => verificarResposta(btn, opcao);
+        opcoesDiv.appendChild(btn);
+      });
+    }
+
+    function verificarResposta(btn, opcao) {
+      const correta = perguntas[indice].resposta;
+
+      if (opcao === correta) {
+        btn.classList.add("correto");
+        pontuacao++;
+      } else {
+        btn.classList.add("errado");
+
+        
+        document.querySelectorAll(".opcao").forEach(b => {
+          if (b.innerText === correta) {
+            b.classList.add("correto");
+          }
+        });
+      }
+
+      
+      document.querySelectorAll(".opcao").forEach(b => b.disabled = true);
+
+      
+      setTimeout(() => {
+        indice++;
+        if (indice < perguntas.length) {
+          carregarPergunta();
+        } else {
+          mostrarResultado();
+        }
+      }, 1500);
+    }
+
+    function mostrarResultado() {
+      document.getElementById("quiz").style.display = "none";
+      const resultadoDiv = document.getElementById("resultado");
+      resultadoDiv.style.display = "block";
+
+      const nome = localStorage.getItem("nome") || "Jogador";
+      const apelido = localStorage.getItem("apelido") || "";
+
+      let mensagem = "";
+      if (pontuacao <= 3) {
+        mensagem = `😢 Poxa, ${apelido || nome}, você fez ${pontuacao} pontos. Não conhece o Neymar!`;
+      } else if (pontuacao <= 5) {
+        mensagem = `🤔 ${apelido || nome}, você fez ${pontuacao} pontos. Conhece mais ou menos o Neymar.`;
+      } else if (pontuacao <= 8) {
+        mensagem = `👏 Boa, ${apelido || nome}! Você fez ${pontuacao} pontos. Conhece bem o Neymar.`;
+      } else {
+        mensagem = `🔥👑 Uau, ${apelido || nome}! Você fez ${pontuacao} pontos. Você é fã do Neymar!`;
+      }
+
+      resultadoDiv.innerHTML = `
+        <h2>Fim do Quiz! Feito por Lucas Henrique</h2>
+
+        <p>${mensagem}</p>
+        <button class="btn btn-principal" onclick="window.location.href='index.html'">Retornar à Página Principal</button>
+        <button class="btn btn-secundario" onclick="location.reload()">Recomeçar Quiz</button>
+      `;
+    }
+
+    carregarPergunta();
+  </script>
+</body>
+</html>

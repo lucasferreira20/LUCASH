@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Cadastro - Neymar Quiz</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: url('titulos.jpg') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5); 
+      z-index: 0;
+    }
+
+    .form-box {
+      background: #163794;
+      padding: 25px 35px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgb(0, 0, 0);
+      width: 90%;
+      max-width: 700px;
+      max-height: 90vh;   
+      overflow-y: auto;   
+      position: relative;
+      z-index: 1; 
+      color: white;
+    }
+
+    .form-box h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    .form-grid label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .form-grid input, 
+    .form-grid select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    .btn-vermelho {
+      background-color: rgb(37, 34, 34);
+      color: white;
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      margin-top: 15px;
+      width: 100%;
+      cursor: pointer;
+      grid-column: span 2;
+    }
+
+    .btn-vermelho:hover {
+      background-color: rgb(165, 40, 40);
+    }
+
+    @media (max-width: 600px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .btn-vermelho {
+        grid-column: span 1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-box">
+    <h2>Cadastro para o Quiz do Neymar</h2>
+    <form action="quiz.html" method="get" target="_blank">
+      <div class="form-grid">
+        <div>
+          <label>Nome:</label>
+          <input type="text" name="nome" required>
+        </div>
+
+        <div>
+          <label>Apelido no Quiz:</label>
+          <input type="text" name="apelido" required>
+        </div>
+
+        <div>
+          <label>Idade:</label>
+          <input type="number" name="idade" required>
+        </div>
+
+        <div>
+          <label>Data de Nascimento:</label>
+          <input type="date" name="data_nascimento">
+        </div>
+
+        <div>
+          <label>Email:</label>
+          <input type="email" name="email" required>
+        </div>
+
+        <div>
+          <label>Telefone:</label>
+          <input type="tel" name="telefone">
+        </div>
+
+        <div>
+          <label>Gênero:</label>
+          <select name="genero" required>
+            <option value="">Selecione</option>
+            <option value="masculino">Masculino</option>
+            <option value="feminino">Feminino</option>
+            <option value="outro">Outro</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Time do coração:</label>
+          <input type="text" name="time">
+        </div>
+
+        <div>
+          <label>Cidade:</label>
+          <input type="text" name="cidade">
+        </div>
+
+        <div>
+          <label>Estado:</label>
+          <input type="text" name="estado">
+        </div>
+
+        <div>
+          <label>País:</label>
+          <input type="text" name="pais">
+        </div>
+
+        <div>
+          <label>Cor Favorita:</label>
+          <input type="text" name="cor">
+        </div>
+
+        <button type="submit" class="btn-vermelho">Cadastrar e Iniciar Quiz</button>
+      </div>
+    </form>
+  </div>
+
+</body>
+</html>
